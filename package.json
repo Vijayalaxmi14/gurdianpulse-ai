@@ -1,0 +1,20 @@
+{
+  "name": "guardianpulse-ai-root",
+  "version": "1.0.0",
+  "scripts": {
+    "install-all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../ml-api && pip install -r requirements.txt",
+    "backend": "cd backend && node server.js",
+    "frontend": "cd frontend && npm run dev",
+    "ml": "cd ml-api && python app.py",
+    "seed": "cd backend && node seed.js",
+    "train": "cd ml-api && python train.py",
+    "start": "npx concurrently \"npm run backend\" \"npm run frontend\" \"npm run ml\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^17.4.2"
+  }
+}
